@@ -1,98 +1,183 @@
-import { Image } from 'expo-image';
-import { Platform, StyleSheet } from 'react-native';
+import { View, Text, StyleSheet, TouchableOpacity, ScrollView } from "react-native";
 
-import { HelloWave } from '@/components/hello-wave';
-import ParallaxScrollView from '@/components/parallax-scroll-view';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { Link } from 'expo-router';
+export default function Dashboard() {
+  const tasks = [
+    { id: "1", title: "Buy medicine", completed: false },
+    { id: "2", title: "Call the doctor", completed: true },
+    { id: "3", title: "Finish UI design", completed: false },
+    { id: "4", title: "Read book", completed: false },
+    { id: "5", title: "Meeting with team", completed: true },
+    { id: "6", title: "Workout", completed: false },
+    { id: "7", title: "Prepare dinner", completed: false },
+  ];
 
-export default function HomeScreen() {
   return (
-    <ParallaxScrollView
-      headerBackgroundColor={{ light: '#A1CEDC', dark: '#1D3D47' }}
-      headerImage={
-        <Image
-          source={require('@/assets/images/partial-react-logo.png')}
-          style={styles.reactLogo}
-        />
-      }>
-      <ThemedView style={styles.titleContainer}>
-        <ThemedText type="title">Welcome!</ThemedText>
-        <HelloWave />
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 1: Try it</ThemedText>
-        <ThemedText>
-          Edit <ThemedText type="defaultSemiBold">app/(tabs)/index.tsx</ThemedText> to see changes.
-          Press{' '}
-          <ThemedText type="defaultSemiBold">
-            {Platform.select({
-              ios: 'cmd + d',
-              android: 'cmd + m',
-              web: 'F12',
-            })}
-          </ThemedText>{' '}
-          to open developer tools.
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <Link href="/modal">
-          <Link.Trigger>
-            <ThemedText type="subtitle">Step 2: Explore</ThemedText>
-          </Link.Trigger>
-          <Link.Preview />
-          <Link.Menu>
-            <Link.MenuAction title="Action" icon="cube" onPress={() => alert('Action pressed')} />
-            <Link.MenuAction
-              title="Share"
-              icon="square.and.arrow.up"
-              onPress={() => alert('Share pressed')}
-            />
-            <Link.Menu title="More" icon="ellipsis">
-              <Link.MenuAction
-                title="Delete"
-                icon="trash"
-                destructive
-                onPress={() => alert('Delete pressed')}
-              />
-            </Link.Menu>
-          </Link.Menu>
-        </Link>
+    <ScrollView
+      style={styles.container}
+      showsVerticalScrollIndicator={false}
+      contentContainerStyle={{ paddingBottom: 120 }}
+    >
+      {/* Greeting */}
+      <Text style={styles.greeting}>Welcome Back 👋</Text>
+      <Text style={styles.subtitle}>Your dashboard overview</Text>
 
-        <ThemedText>
-          {`Tap the Explore tab to learn more about what's included in this starter app.`}
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 3: Get a fresh start</ThemedText>
-        <ThemedText>
-          {`When you're ready, run `}
-          <ThemedText type="defaultSemiBold">npm run reset-project</ThemedText> to get a fresh{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> directory. This will move the current{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> to{' '}
-          <ThemedText type="defaultSemiBold">app-example</ThemedText>.
-        </ThemedText>
-      </ThemedView>
-    </ParallaxScrollView>
+      {/* Stats Cards */}
+      <View style={styles.statsRow}>
+        {[
+          { label: "Tasks", value: 12 },
+          { label: "Completed", value: 8 },
+          { label: "Appointments", value: 3 },
+        ].map((item) => (
+          <View key={item.label} style={styles.statsCard}>
+            <Text style={styles.statsValue}>{item.value}</Text>
+            <Text style={styles.statsLabel}>{item.label}</Text>
+          </View>
+        ))}
+      </View>
+
+      {/* Quick Actions */}
+      <Text style={styles.sectionTitle}>Quick Actions</Text>
+      <View style={styles.quickActions}>
+        {[
+          { label: "Add Task", icon: "📝" },
+          { label: "Appointments", icon: "📅" },
+          { label: "Search", icon: "🔎" },
+        ].map((item) => (
+          <TouchableOpacity key={item.label} style={styles.actionBtn}>
+            <Text style={styles.actionIcon}>{item.icon}</Text>
+            <Text style={styles.actionText}>{item.label}</Text>
+          </TouchableOpacity>
+        ))}
+      </View>
+
+      {/* Upcoming Appointment */}
+      <Text style={styles.sectionTitle}>Next Appointment</Text>
+      <View style={styles.appointmentCard}>
+        <Text style={styles.appointmentTitle}>Dr. Smith</Text>
+        <Text style={styles.appointmentTime}>Today • 4:30 PM</Text>
+      </View>
+
+      {/* Tasks */}
+      <Text style={styles.sectionTitle}>Today's Tasks</Text>
+      {tasks.map((item) => (
+        <View
+          key={item.id}
+          style={[
+            styles.taskCard,
+            item.completed && { backgroundColor: "rgba(16,185,129,0.2)" },
+          ]}
+        >
+          <Text
+            style={[
+              styles.taskText,
+              item.completed && { textDecorationLine: "line-through", color: "#10B981" },
+            ]}
+          >
+            {item.title}
+          </Text>
+        </View>
+      ))}
+    </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
-  titleContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
+  container: {
+    flex: 1,
+    backgroundColor: "#050F2C",
+    paddingTop: 50,
+    paddingHorizontal: 22,
   },
-  stepContainer: {
-    gap: 8,
-    marginBottom: 8,
+
+  greeting: {
+    fontSize: 32,
+    fontWeight: "800",
+    color: "#FFFFFF",
   },
-  reactLogo: {
-    height: 178,
-    width: 290,
-    bottom: 0,
-    left: 0,
-    position: 'absolute',
+
+  subtitle: {
+    fontSize: 16,
+    color: "#9CA3AF",
+    marginBottom: 25,
+  },
+
+  statsRow: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    marginBottom: 30,
+  },
+
+  statsCard: {
+    backgroundColor: "rgba(255,255,255,0.08)",
+    width: "30%",
+    paddingVertical: 20,
+    borderRadius: 18,
+    alignItems: "center",
+    borderWidth: 1,
+    borderColor: "rgba(255,255,255,0.12)",
+  },
+
+  statsValue: {
+    fontSize: 22,
+    fontWeight: "700",
+    color: "#FFFFFF",
+  },
+
+  statsLabel: {
+    fontSize: 13,
+    color: "#9CA3AF",
+    marginTop: 4,
+  },
+
+  sectionTitle: {
+    fontSize: 20,
+    fontWeight: "700",
+    color: "#FFFFFF",
+    marginBottom: 12,
+  },
+
+  quickActions: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    marginBottom: 25,
+  },
+
+  actionBtn: {
+    backgroundColor: "rgba(255,255,255,0.08)",
+    width: "30%",
+    paddingVertical: 20,
+    borderRadius: 18,
+    alignItems: "center",
+    borderWidth: 1,
+    borderColor: "rgba(255,255,255,0.12)",
+  },
+
+  actionIcon: { fontSize: 26, marginBottom: 6, color: "#FFF" },
+  actionText: { fontSize: 14, fontWeight: "600", color: "#FFFFFF" },
+
+  appointmentCard: {
+    backgroundColor: "#0A1A40",
+    padding: 18,
+    borderRadius: 14,
+    marginBottom: 25,
+    borderWidth: 1,
+    borderColor: "rgba(255,255,255,0.12)",
+  },
+
+  appointmentTitle: { fontSize: 16, fontWeight: "600", color: "#FFFFFF" },
+  appointmentTime: { fontSize: 14, color: "#9CA3AF", marginTop: 4 },
+
+  taskCard: {
+    backgroundColor: "rgba(255,255,255,0.08)",
+    padding: 16,
+    borderRadius: 14,
+    marginBottom: 14,
+    borderWidth: 1,
+    borderColor: "rgba(255,255,255,0.1)",
+  },
+
+  taskText: {
+    color: "#FFFFFF",
+    fontSize: 16,
   },
 });
